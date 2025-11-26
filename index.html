@@ -1,19 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DJYRVKH1QL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DJYRVKH1QL');
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Will You Be Mine?</title>
 <style>
-</script>
   @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
   body {
     margin: 0; padding: 0;
@@ -222,6 +213,17 @@
     100% { opacity: 0; transform: scale(0.2);}
   }
 </style>
+
+<!-- Google Analytics global site tag (gtag.js) -->
+<!-- Replace YOUR_MEASUREMENT_ID with your actual Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DJYRVKH1QL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DJYRVKH1QL');
+</script>
+
 </head>
 <body>
   <audio id="bg-music" loop>
@@ -267,17 +269,21 @@ const overlay = document.getElementById("overlay");
 const overlayTextElem = document.getElementById("overlayText");
 const loveLetterText = `Dear Grishma,
 
+
 Every time I see you, my heart starts beating faster than usual—it’s a feeling I can’t explain but only feel deeply. When I look into your eyes, everything around me fades, and I feel something different, something truly special.
+
 
 From the very first moment I saw you, I knew that feeling was unlike anything I had ever experienced before. It was new, powerful, and unforgettable—a feeling I never knew I could have.
 
+
 You’ve captured my heart in ways I can’t put into words, and every time I think of you, that same magical feeling comes rushing back. I cherish you more than you know, and I want to share all those moments and feelings with you.
 
-So today, I gather all my courage and honesty to ask you this from the depths of my heart:  
+
+So today, I gather all my courage and honesty to ask you this from the depths of my heart:  
 Will you be mine?`;
 const greetingLength = "Dear Grishma,".length;
 const greetingSpeed = 444;
-const mainSpeed = 30;
+const mainSpeed = 35;
 let index = 0;
 const loveLetterDiv = document.getElementById("loveLetter");
 const bgMusic = document.getElementById("bg-music");
@@ -296,6 +302,7 @@ let musicStarted = false;
 let typingStarted = false;
 let overlayRevealing = false;
 
+
 async function animateLetter(letterElem) {
   return new Promise(resolve => {
     letterElem.classList.add("handwriting-letter");
@@ -305,6 +312,7 @@ async function animateLetter(letterElem) {
     }, 50);
   });
 }
+
 
 async function revealOverlayText() {
   overlayTextElem.innerHTML = "";
@@ -331,6 +339,7 @@ async function revealOverlayText() {
     startProposalTyping();
   }, 800);
 }
+
 
 async function startProposalTyping() {
   if (!musicStarted) {
@@ -384,18 +393,31 @@ async function startProposalTyping() {
   }
 }
 
+
 function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
 overlay.addEventListener("click", () => {
   if (!overlayRevealing) {
     overlayRevealing = true;
+    
+    // ANALYTICS: Track overlay reveal
+    if (typeof gtag === 'function') {
+      gtag('event', 'experience_start', {
+        'event_category': 'User Interaction',
+        'event_label': 'Overlay Clicked'
+      });
+    }
+
     revealOverlayText();
   }
 });
+
 let touchStartX = 0, touchStartY = 0;
 overlay.addEventListener("touchstart", e => {
   const t = e.touches[0];
   touchStartX = t.clientX; touchStartY = t.clientY;
 });
+
 overlay.addEventListener("touchend", e => {
   const t = e.changedTouches[0];
   const dX = t.clientX - touchStartX;
@@ -403,12 +425,30 @@ overlay.addEventListener("touchend", e => {
   if (Math.abs(dX) > 30 || Math.abs(dY) > 30) {
     if (!overlayRevealing) {
       overlayRevealing = true;
+      
+      // ANALYTICS: Track overlay swipe
+      if (typeof gtag === 'function') {
+        gtag('event', 'experience_start', {
+          'event_category': 'User Interaction',
+          'event_label': 'Overlay Swiped'
+        });
+      }
+
       revealOverlayText();
     }
   }
 });
 
+
 storyBtn.onclick = () => {
+  // ANALYTICS: Track story read
+  if (typeof gtag === 'function') {
+    gtag('event', 'read_story', {
+      'event_category': 'Engagement',
+      'event_label': 'Story Button Clicked'
+    });
+  }
+
   fadeOut(storyBtn, () => {
     fadeIn(storyDiv);
     setTimeout(() => {
@@ -419,24 +459,67 @@ storyBtn.onclick = () => {
   });
   if (!typingSound.paused) typingSound.pause();
 };
+
 solveBtn.onclick = () => {
   const answer = answerInput.value.trim().toLowerCase();
   if (answer === "air" || answer === "the air") {
+    
+    // ANALYTICS: Track successful puzzle solve
+    if (typeof gtag === 'function') {
+      gtag('event', 'puzzle_solved', {
+        'event_category': 'Puzzle',
+        'event_label': 'Correct Answer'
+      });
+    }
+
     fadeOut(puzzleDiv, () => {
       fadeIn(proposalDiv);
       choiceBtnsDiv.style.display = "flex";
       fadeIn(choiceBtnsDiv);
     });
   } else {
+    
+    // ANALYTICS: Track failed puzzle attempt
+    if (typeof gtag === 'function') {
+      gtag('event', 'puzzle_failed', {
+        'event_category': 'Puzzle',
+        'event_label': 'Wrong Answer'
+      });
+    }
+    
     alert("Try again! Hint: It surrounds you but you cannot see it.");
   }
 };
+
 yesBtn.onclick = () => {
+  // ANALYTICS: Track YES click
+  if (typeof gtag === 'function') {
+    gtag('event', 'proposal_response', {
+      'event_category': 'Proposal',
+      'event_label': 'Yes - Accepted'
+    });
+  }
+
   document.getElementById('container').classList.add('scatter-effect');
   setTimeout(() => {
     document.getElementById('container').style.opacity = 0;
     showLoveSequence();
   }, 1200);
+};
+
+
+noBtn.onclick = () => {
+  // ANALYTICS: Track NO click
+  if (typeof gtag === 'function') {
+    gtag('event', 'proposal_response', {
+      'event_category': 'Proposal',
+      'event_label': 'No - Rejected'
+    });
+  }
+
+  finalMsg.textContent = "That's okay. I'm grateful for your time. My feelings remain. 😢";
+  fadeOut(proposalDiv);
+  fadeOut(choiceBtnsDiv);
 };
 
 function showLoveSequence() {
@@ -447,6 +530,7 @@ function showLoveSequence() {
     for(let i=0;i<32;i++) setTimeout(makeSparkle,Math.random()*1000+200);
   }, 300);
 }
+
 function makeSparkle() {
   const s = document.createElement("div");
   s.className = "sparkle";
@@ -459,16 +543,13 @@ function makeSparkle() {
   s.style.background = `radial-gradient(circle, #ffccf5 70%, #fff 100%)`;
   document.body.appendChild(s); setTimeout(()=>s.remove(),1200);
 }
-noBtn.onclick = () => {
-  finalMsg.textContent = "That's okay. I'm grateful for your time. My feelings remain. 😢";
-  fadeOut(proposalDiv);
-  fadeOut(choiceBtnsDiv);
-};
+
 window.onload = () => {
   createHearts();
   createPetals(20);
   setInterval(() => createPetals(3), 1000);
 };
+
 function fadeIn(element, duration = 1000) {
   element.style.display = element.tagName === "BUTTON" ? "inline-block" : "block";
   element.style.opacity = 0;
@@ -484,6 +565,7 @@ function fadeIn(element, duration = 1000) {
     element.style.opacity = opacity;
   }, interval);
 }
+
 function fadeOut(element, callback, duration = 600) {
   let opacity = 1;
   let interval = 50;
@@ -498,6 +580,7 @@ function fadeOut(element, callback, duration = 600) {
     element.style.opacity = opacity;
   }, interval);
 }
+
 function createHearts() {
   setInterval(() => {
     const heart = document.createElement("div");
@@ -510,6 +593,7 @@ function createHearts() {
     setTimeout(() => heart.remove(), 5000);
   }, 400);
 }
+
 function createPetals(num) {
   const container = document.getElementById("petalContainer");
   for (let i = 0; i < num; i++) {
@@ -528,6 +612,3 @@ function createPetals(num) {
 </script>
 </body>
 </html>
-
-
-
